@@ -1,0 +1,33 @@
+<%layout("layout/boilerplate")%>
+
+<div class="row mt-4">
+    <div class="col-8 offset-2">
+        <h3>Listing Details </h3>
+    </div>
+
+    <div class="card col-6 offset-2">
+            <img src="<%= data.image.url %>"
+            class="card-img-top show-img" 
+            alt="<%= data.title %>"
+            />
+        <div class="card-body">
+                <p class="card-text">
+                    <b><%=data.title%></b><br>
+                    <%= data.description %><br><br>
+
+                    
+                    &#8377;<%= data.price.toLocaleString("en-IN") %> / Night<br>
+                    <%= data.location %><br>
+                    <%= data.country %>
+                </p>
+    </div>
+
+            <div class="btns">
+                <a href="/list/edit/<%=data._id%>" class="btn btn-primary add-btn mt-3 col-1 w-25">Edit</a>
+
+                <form method="post" action="/list/delete/<%=data._id%>?_method=delete">
+                    <button class="btn btn-delete add-btn mt-3 offset-1">Delete</button>
+                </form>
+            </div>
+        </div>
+</div>

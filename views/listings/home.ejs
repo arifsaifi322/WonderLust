@@ -1,0 +1,22 @@
+<% layout("/layout/boilerplate")%>
+    <h3>All listings</h3>
+
+        <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+            <% for (let data of AllLists) { %>
+                <a href="/list/<%=data._id%>" class="card-link">
+                <div class="card col" style="width: 20rem;">
+                    <img src="<%= data.image.url %>" class="card-img-top" alt="<%= data.title %>" style="height: 20rem;">
+                    <div class="card-img-overlay"></div>
+                    <div class="card-body">
+                        <b><h4 class="card-title"><%= data.title %></h4></b>
+                        <p class="card-text"><%= data.description %></p>
+
+                        
+
+                        <p class="card-text">&#8377;<%= data.price.toLocaleString("en-IN")%> / Night</p>
+                            <!-- <a href="/list/<%=data._id%>" class="btn btn-primary">Go somewhere</a> -->
+                    </div>
+                </div>
+                </a>
+            <% } %>
+        </div>

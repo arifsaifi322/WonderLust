@@ -1,0 +1,152 @@
+body{
+  font-family: "Plus Jakarta Sans", sans-serif !important; 
+  font-optical-sizing: auto !important;
+  font-weight: 2rem !important;
+  font-style: normal !important;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container{
+    flex : 1;
+}
+
+
+/* navbar */
+
+.navbar{
+    height: 4rem;
+    background: #ffffff;
+}
+
+.fa-compass{
+    color: #fe424d;
+    font-size: 2rem;
+}
+
+.nav-link{
+    color: black !important;
+}
+
+
+.f-info-links a{
+     text-decoration: none;
+    color: black;
+}
+
+
+
+.f-info-links a:hover{ 
+    text-decoration: underline;
+}
+
+.f-info-links {
+    width: 100%;
+}
+
+.f-info-socials, .f-info-brand {
+    width: 100%;
+    font-size: 2rem ;
+    vertical-align: middle;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* margin-right: 5rem; */
+}
+
+
+.f-info{
+    text-align: center; 
+    height: 100%;
+    display: flex;
+    background-color: #cbc9ca;
+    flex-wrap: wrap;
+    justify-content: center ;
+    align-items: space-evenly;
+}
+
+
+/* 
+.f-info {
+    text-align: center; 
+    padding: 1rem;              
+    background-color: #cbc9ca;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;                  
+} 
+*/
+
+.f-info {
+    text-align: center; 
+    padding: 1rem;               /* gives spacing */
+    background-color: #cbc9ca;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;         /* vertically center */
+    gap: 1rem;                   /* spacing between elements */
+}
+
+
+
+.listing-card a{
+    text-decoration: none;
+    color:black ;
+}
+
+
+.card{
+    border: none !important ;
+    margin-bottom: 2rem;
+}
+
+.card-img-top{
+    border-radius: 1rem  !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+/* .card-body{
+     padding: 0 !important;    
+} */
+
+
+.card-link{
+    text-decoration: none;
+}
+
+.card-img-overlay{
+    opacity: 0;
+}
+
+.card-img-overlay:hover{
+    opacity: 0.2;
+    background-color: white;
+}
+
+.add-btn{
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+
+/* Show Images */
+
+.show-img{
+    height: 30vh;
+}
+
+.btns{
+    display: flex;
+}
+
+
+.btn-delete{
+    /* background-color: black !important; */
+    background: black !important;
+    color: white !important;
+}
