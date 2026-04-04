@@ -1,14 +1,14 @@
-const list = require("../modules/lists");
+const list = require("../models/lists");
 
 module.exports.index = async(req,res)=>{
     let AllLists = await list.find().populate("reviews").populate("owner");
     // console.log(AllLists);
-    res.render("home.ejs",{AllLists});
+    res.render("listings/home.ejs",{AllLists});
 }
 
 module.exports.OL_index = async(req,res)=>{
     let AllLists = await list.find();
-    res.render("list.ejs",{AllLists});
+    res.render("listings/list.ejs",{AllLists});
 }
 
 module.exports.create = async(req,res,next)=>{
@@ -42,7 +42,7 @@ module.exports.create = async(req,res,next)=>{
 
 
     req.flash("success","New List created sucessfully!");
-    res.redirect("/list")
+    res.redirect("/home")
     }catch(err){
         next(err);
     }
@@ -53,10 +53,10 @@ module.exports.readById = async(req,res)=>{
     let data = await list.findById(id).populate({path : "reviews", populate : {path : "author"}}).populate("owner");
     if(!data){
         req.flash("errorr","listing does not exist");
-        res.redirect("/list");
+        res.redirect("/home");
     }
     // console.log(data);
-    res.render("show.ejs",{data});
+    res.render("listings/show.ejs",{data});
 }
 
 module.exports.updateList =  async(req,res)=>{
@@ -74,7 +74,7 @@ module.exports.updateList =  async(req,res)=>{
         }
         req.flash("success","List Updated sucessfully!");
         
-    res.redirect(`/list/${id}`);
+    res.redirect(`/home/${id}`);
 }
 
 module.exports.deleteById = async(req,res)=>{
@@ -82,7 +82,7 @@ module.exports.deleteById = async(req,res)=>{
     await list.findByIdAndDelete(id);
     req.flash("success","List Deleted sucessfully!");
 
-    res.redirect("/list")
+    res.redirect("/home")
 }
 
 // module.exports.health = (req,res)=>{
@@ -100,9 +100,9 @@ module.exports.edit_link = async(q,s)=>{
     }
     let original_Image_url = data.image.url;
     original_Image_url =  original_Image_url.replace("/upload","/upload/w_300");
-    s.render("edit.ejs",{data,original_Image_url});
+    s.render("listings/edit.ejs",{data,original_Image_url});
 }
 
 module.exports.newRoute = (req,res)=>{
-    res.render("new.ejs");
+    res.render("listings/new.ejs");
 }

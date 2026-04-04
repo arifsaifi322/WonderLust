@@ -1,4 +1,4 @@
-<% layout("/layout/boilerplate")%>
+<%layout("listings/layout/boilerplate")%>
 
 <style>
     #filters {
@@ -16,17 +16,46 @@
         opacity: 1;
         cursor: pointer;
     }
-    .tax-info{
-        display: none;
+    .listing-card {
+        transition: all 0.3s ease;
+    }
+    .tax-details {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.3s ease, opacity 0.3s ease;
+        font-size: 0.85rem;
+        color: #6c757d;
+        margin-top: 0.5rem;
+    }
+    .tax-details.show {
+        max-height: 200px;
+        opacity: 1;
+    }
+    .tax-details .tax-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.25rem 0;
+    }
+    .tax-details .total-price {
+        font-weight: bold;
+        border-top: 1px solid #dee2e6;
+        padding-top: 0.5rem;
+        color: #198754;
     }
     .tax-toggle { 
-        border: 1px solid black;
-        border-radius: 1rem;
-        height: 3.5rem;
-        padding: 1rem;
-        margin-left: 6rem;
+        border: 2px solid #0d6efd;
+        border-radius: 0.5rem;
+        padding: 0.75rem 1.25rem;
+        margin-left: auto;
         display: flex;
         align-items: center;
+        background-color: #f8f9fa;
+    }
+    .tax-toggle .form-check-label {
+        margin-bottom: 0;
+        font-weight: 500;
+        cursor: pointer;
     }
 </style>
 
@@ -114,20 +143,28 @@
 
         <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
             <% for (let data of AllLists) { %>
-                <a href="/list/<%=data._id%>" class="card-link">
+                <a href="/home/<%=data._id%>" class="card-link">
                 <div class="card col listing-card" style="width: 20rem;">
                     <img src="<%= data.image.url %>" class="card-img-top" alt="<%= data.title %>" style="height: 20rem;">
                     <div class="card-img-overlay"></div>
                     <div class="card-body">
                         <b><h4 class="card-title"><%= data.title %></h4></b>
                         <p class="card-text"><%= data.description %></p>
-
-                        
-
-                        <p class="card-text">&#8377;<%= data.price.toLocaleString("en-IN")%> / Night 
-                            <i class="tax-info">&nbsp;&nbsp; +18% gst </i>
-                        </p>
-                            <!-- <a href="/list/< %=data._id%>" class="btn btn-primary">Go somewhere</a> -->
+                        <p class="card-text"><strong>₹<span class="base-price"><%= data.price.toLocaleString("en-IN") %></span> / Night</strong></p>
+                        <div class="tax-details">
+                            <div class="tax-row">
+                                <span>Base Price:</span>
+                                <span>₹<span class="base-price-detail"><%= data.price.toLocaleString("en-IN") %></span></span>
+                            </div>
+                            <div class="tax-row">
+                                <span>GST (18%):</span>
+                                <span>₹<span class="tax-amount"><%= (data.price * 0.18).toLocaleString("en-IN", {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></span></span>
+                            </div>
+                            <div class="tax-row total-price">
+                                <span>Total (with tax):</span>
+                                <span>₹<span class="total-with-tax"><%= ((data.price * 1.18)).toLocaleString("en-IN", {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></span></span>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 </a>
@@ -136,14 +173,17 @@
 
         <script>
             let taxSwitch = document.getElementById("switchCheckDefault");
-            taxSwitch.addEventListener("click",()=> {
-                let taxInfo = document.getElementsByClassName("tax-info");
-                for(info of taxInfo){
-                    if(info.style.display != "inline"){
-                        info.style.display = "inline";
-                    }else{
-                        info.style.display = "none";
+            
+            function toggleTaxInfo() {
+                let taxDetails = document.querySelectorAll(".tax-details");
+                taxDetails.forEach(detail => {
+                    if(taxSwitch.checked){
+                        detail.classList.add("show");
+                    } else {
+                        detail.classList.remove("show");
                     }
-                }
-            })
+                });
+            }
+            
+            taxSwitch.addEventListener("change", toggleTaxInfo);
         </script>

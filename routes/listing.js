@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
-const wrapAsync = require("../modules/wrapAsync.js");
-const list = require("../modules/lists.js");
+const wrapAsync = require("../models/wrapAsync.js");
+const list = require("../models/lists.js");
 const {listingSchema} = require("../schema.js");
 const { isLoggedIn, isOwner } = require("../middleware.js");
 const listingControllor = require("./../controllers/listing.js");

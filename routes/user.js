@@ -1,10 +1,11 @@
 const express = require("express");
 const router = express.Router();
-const User = require("../modules/user.js");
-const wrapAsync = require("../modules/wrapAsync");
+const User = require("../models/user.js");
+const wrapAsync = require("../models/wrapAsync");
 const passport = require("passport");
-const { saveRedirectUrl } = require("../middleware.js");
+const { saveRedirectUrl, isLoggedIn } = require("../middleware.js");
 const userController = require("../controllers/user.js");
+const bookingController = require("../controllers/bookings");
 
 
 
@@ -24,5 +25,8 @@ router.route("/login")
 // <=========================(logOut)===================================>
 router.get("/logout",userController.logout);
 
+// <=========================(My Bookings)===================================>
+router.get("/mybookings", isLoggedIn, wrapAsync(bookingController.myBookings));
+router.delete("/booking/:id/cancel", isLoggedIn, wrapAsync(bookingController.cancelBooking));
 
 module.exports = router;

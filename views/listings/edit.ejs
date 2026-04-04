@@ -1,13 +1,13 @@
 
-<%layout("layout/boilerplate")%>
+<%layout("listings/layout/boilerplate")%>
 <div class="row mt-4">
 <div class="col-8 offset-2">
     
 <h2>Edit You Listing</h2>
 <br>
 <br>
-<!-- <form method="post" action="/list"> -->
-<form method="post" action="/list/edit/<%=data._id%>?_method=patch" novalidate class="row g-3 needs-validation" enctype="multipart/form-data">
+<!-- <form method="post" action="/home"> -->
+<form method="post" action="/home/edit/<%=data._id%>?_method=patch" novalidate class="row g-3 needs-validation" enctype="multipart/form-data">
    <div class="container">
         <div class="card col-6 listing-card">
             <img src="<%= original_Image_url %>"
@@ -77,7 +77,7 @@
         Edit Page for ID : <%= data._id %>
     </h1>
                                 
-    <form method="post" action="/list/edit/<%=data._id%>?_method=patch">
+    <form method="post" action="/home/edit/<%=data._id%>?_method=patch">
        <table>
         <tr>
             <td>Title : </td>

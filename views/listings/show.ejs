@@ -1,4 +1,4 @@
-<%layout("layout/boilerplate")%>
+<%layout("listings/layout/boilerplate")%>
 
 <div class="row mt-4">
     <div class="col-8 offset-2">
@@ -19,12 +19,16 @@
     </div>
             <div class="btns">
                 <% if(currUser && currUser._id.equals(data.owner._id)){ %>
-                <a href="/list/edit/<%=data._id%>" class="btn btn-primary add-btn mt-3 col-1 w-25">Edit</a>
+                <a href="/home/edit/<%=data._id%>" class="btn btn-primary add-btn mt-3 col-1 w-25">Edit</a>
 
-                <form method="post" action="/list/delete/<%=data._id%>?_method=delete">
+                <form method="post" action="/home/delete/<%=data._id%>?_method=delete">
                     <button class="btn btn-delete add-btn mt-3 offset-1">Delete</button>
                 </form>
-                <% }%>
+                <% } else if(currUser && !currUser._id.equals(data.owner._id)){ %>
+                <a href="/home/<%=data._id%>/book" class="btn btn-success add-btn mt-3 col-1 w-25">Book Now</a>
+                <% } else if(!currUser) { %>
+                <p class="text-muted">Please login to book this place</p>
+                <% } %>
             </div>
         </div>
         <div class="col-8 offset-2">
@@ -33,7 +37,7 @@
                 <hr>
                     <h4>Leave a review</h4>
                     <form method="post"
-                        action="/list/<%= data._id %>/review" 
+                        action="/home/<%= data._id %>/review" 
                         novalidate 
                         class="needs-validation">
                         <!-- <div>
@@ -94,7 +98,7 @@
 
 
                 <% if(currUser && currUser._id.equals(review.author._id)){ %>
-                    <form method="post" action="/list/<%=data._id%>/review/<%=review._id%>?_method=DELETE">
+                    <form method="post" action="/home/<%=data._id%>/review/<%=review._id%>?_method=DELETE">
                         <button class="btn btn-sm btn-dark mb-3">Delete</button>
                     </form>
                     <%}%>

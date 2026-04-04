@@ -1,6 +1,6 @@
 const express = require("express");
 const route = express.Router({ mergeParams: true });
-const wrapAsync = require("../modules/wrapAsync.js");
+const wrapAsync = require("../models/wrapAsync.js");
 const { reviewSchema } = require("../schema.js");
 const { isLoggedIn, isOwnerReview: isReviewAuthor } = require("../middleware.js");
 const reviewController = require("../controllers/reviews.js");

@@ -1,7 +1,7 @@
-// const { findById } = require("./modules/user");
+// const { findById } = require("./models/user");
 
-const List = require("./modules/lists");
-const Review = require("./modules/reviews");
+const List = require("./models/lists");
+const Review = require("./models/reviews");
 
 module.exports.isLoggedIn = (req,res,next)=>{
     

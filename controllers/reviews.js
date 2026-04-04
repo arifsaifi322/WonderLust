@@ -1,5 +1,5 @@
-const listModel = require("./../modules/lists");
-const reviewModel = require("./../modules/reviews");
+const listModel = require("./../models/lists");
+const reviewModel = require("./../models/reviews");
 
 module.exports.addReview = async(req,res)=>{
     let listing = await listModel.findById(req.params.id);

@@ -15,11 +15,12 @@ const MongoStore = require("connect-mongo");
 const flash = require("connect-flash");
 const passport = require("passport")
 const LocalStrategy = require("passport-local");
-const User = require("./modules/user.js");
+const User = require("./models/user.js");
 
 const userRouter = require("./routes/user.js");
 const listings = require("./routes/listing.js");
 const reviews = require("./routes/reviews.js");
+const bookings = require("./routes/bookings.js");
 const app = express();
 
 
@@ -31,7 +32,7 @@ let dbUrl = process.env.ATLAS_DB
 
 app.engine("ejs",ejsMate);
 app.set("view engine", "ejs");
-app.set("views",path.join(__dirname,"views/listings"));
+app.set("views",path.join(__dirname,"views"));
 app.use(express.static(path.join(__dirname,"public")));
 app.use(methodOverride('_method'));
 app.use(express.urlencoded({extended : true}));
@@ -97,8 +98,9 @@ app.use((req,res,next)=>{
 // })
 
 
-app.use("/list", listings);
-app.use("/list/:id/review", reviews);
+app.use("/home", listings);
+app.use("/home/:id/review", reviews);
+app.use("/home", bookings);
 app.use("/",userRouter);
 
 

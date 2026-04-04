@@ -19,4 +19,15 @@ module.exports.reviewSchema = Joi.object({
     }).required()
 })
 
+module.exports.bookingSchema = Joi.object({
+    firstName: Joi.string().required(),
+    lastName: Joi.string().required(),
+    email: Joi.string().email().required(),
+    phone: Joi.string().required(),
+    checkIn: Joi.date().required(),
+    checkOut: Joi.date().required(),
+    guests: Joi.number().min(1).required(),
+    specialRequests: Joi.string().allow("", null)
+});
+
 

@@ -1,7 +1,7 @@
-const User = require("../modules/user.js");
+const User = require("../models/user.js");
 
 module.exports.signupLink = (req,res)=>{
-    res.render("../users/signup.ejs");
+    res.render("users/signup.ejs");
 }
 
 module.exports.signup = async(req,res)=>{
@@ -24,7 +24,7 @@ module.exports.signup = async(req,res)=>{
 }
 
 module.exports.loginLink = (req,res)=>{
-    res.render("../users/login.ejs");
+    res.render("users/login.ejs");
 }
 
 module.exports.login = 

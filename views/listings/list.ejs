@@ -1,10 +1,10 @@
-<% layout("/layout/boilerplate")%>
+<%layout("listings/layout/boilerplate")%>
     <h1> All Places to Be : </h1>
     <ol>
             <% for(list of AllLists){%>
 
                 <li>
-                    <a href="/list/<%=list._id%>">
+                    <a href="/home/<%=list._id%>">
                         <%= list.title%>
                     </a>
                 </li>
