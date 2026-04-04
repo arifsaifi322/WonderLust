@@ -96,7 +96,7 @@ module.exports.edit_link = async(q,s)=>{
     // console.log(data);
     if(!data){
         q.flash("errorr","listing does not exist");
-        s.redirect("/list");
+        s.redirect("/home");
     }
     let original_Image_url = data.image.url;
     original_Image_url =  original_Image_url.replace("/upload","/upload/w_300");

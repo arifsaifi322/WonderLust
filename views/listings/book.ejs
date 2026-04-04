@@ -7,7 +7,7 @@
         <div class="card mb-4">
             <div class="card-body">
                 <h5 class="card-title"><%= listing.title %></h5>
-                <p class="card-text"><strong>Price:</strong> ₹<%= listing.price.toLocaleString("en-IN") %> / Night</p>
+                <p class="card-text"><strong>Price:</strong> ₹<%= listing.price.toLocaleString("en-IN") %> / <span class="fw-bold"><%= listing.duration || "per night" %></span></p>
                 <p class="card-text"><strong>Location:</strong> <%= listing.location %>, <%= listing.country %></p>
             </div>
         </div>

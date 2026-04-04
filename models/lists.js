@@ -24,6 +24,9 @@ const listSchema = new mongoose.Schema({
         }
     },price : {
         type : Number,
+    },duration : {
+        type : String,
+        default : "per night"
     },location : {
         type : String
     },country : {

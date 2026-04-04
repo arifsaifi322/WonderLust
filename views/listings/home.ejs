@@ -150,8 +150,8 @@
                     <div class="card-body">
                         <b><h4 class="card-title"><%= data.title %></h4></b>
                         <p class="card-text"><%= data.description %></p>
-                        <p class="card-text"><strong>₹<span class="base-price"><%= data.price.toLocaleString("en-IN") %></span> / Night</strong></p>
-                        <div class="tax-details">
+                        <p class="card-text"><strong>₹<span class="base-price"><%= data.price.toLocaleString("en-IN") %></span> / <span class="duration"><%= data.duration || "per night" %></span></strong></p>
+                        <div class="tax-details">                                                                                                           
                             <div class="tax-row">
                                 <span>Base Price:</span>
                                 <span>₹<span class="base-price-detail"><%= data.price.toLocaleString("en-IN") %></span></span>

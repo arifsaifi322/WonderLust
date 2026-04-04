@@ -9,7 +9,7 @@ module.exports.addReview = async(req,res)=>{
     await newReview.save();
     await listing.save();
     req.flash("success","Review created sucessfully!");
-    res.redirect(`/list/${req.params.id}`);
+    res.redirect(`/home/${req.params.id}`);
 }
 
 
@@ -18,5 +18,5 @@ module.exports.deleteReview = async(req,res)=>{
     await listModel.findByIdAndUpdate(id,{$pull : {reviews : reviewId}});
     await reviewModel.findByIdAndDelete(reviewId);
     req.flash("success","Review Deleted sucessfully!");
-    res.redirect(`/list/${id}`);
+    res.redirect(`/home/${id}`);
 }

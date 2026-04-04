@@ -15,7 +15,7 @@ module.exports.signup = async(req,res)=>{
             return next(err);
         }
         req.flash("success","Welcome back to WonderLust ");
-        res.redirect("/list")
+        res.redirect("/home")
     });
    } catch (error) {
     req.flash("errorr",error.message);
@@ -31,7 +31,7 @@ module.exports.login =
     async(req,res)=>{
    
         req.flash("success","Welcome back to WonderLust ");
-        let redirectedUrl = res.locals.redirectUrl || "/list";
+        let redirectedUrl = res.locals.redirectUrl || "/home";
         res.redirect(redirectedUrl);
     
 }
@@ -42,6 +42,6 @@ module.exports.logout = (req,res)=>{
                 return next(err);
             }
             req.flash("success","Logout Successfully!");
-            res.redirect("/list");
+            res.redirect("/home");
         })
     }

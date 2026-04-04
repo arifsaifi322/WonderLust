@@ -27,7 +27,7 @@ module.exports.isOwner = async (req,res,next) => {
     let listing = await List.findById(id);
     if (res.locals.currUser && !listing.owner._id.equals(res.locals.currUser._id)) {
         req.flash("errorr","You are not the Owner of this list");
-        return res.redirect(`/list/${id}`);
+        return res.redirect(`/home/${id}`);
     }
     next();
 }
@@ -35,9 +35,13 @@ module.exports.isOwner = async (req,res,next) => {
 module.exports.isOwnerReview  = async (req,res,next) => {
     let {id,reviewId} = req.params;
     let review = await Review.findById(reviewId);
+    if (!review) {
+        req.flash("errorr","Review not found!");
+        return res.redirect(`/home/${id}`);
+    }
     if (!review.author.equals(res.locals.currUser._id)) {
         req.flash("errorr","You are not the Owner of this review");
-        return res.redirect(`/list/${id}`);
+        return res.redirect(`/home/${id}`);
     }
     next();
 }

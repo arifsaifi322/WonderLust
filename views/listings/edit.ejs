@@ -38,7 +38,12 @@
                         <div class="invalid-feedback">Please Enter a Valid Price</div>
 
         </div>
-        <div class="mb-3 col-8">
+        <div class="mb-3 col-4">
+            <label for="duration" class="form-label">Duration</label>
+            <input name="duration" type="text" class="form-control" value="<%= data.duration || "per night" %>" placeholder="e.g. per night, per day, per week, per month" required>
+            <div class="invalid-feedback">Please Enter a Duration</div>
+        </div>
+        <div class="mb-3 col-4">
             <label for="country" class="form-label">Country</label>
             <input name="country" type="text" class="form-control" value="<%= data.country %>" required>
                         <div class="invalid-feedback">Please Enter a Valid Country</div>
